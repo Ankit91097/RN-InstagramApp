@@ -4,14 +4,16 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import COLORS from '../../constants/colors';
 import SearchInput from '../../components/common/SearchInput';
 import MediaGrid from '../../components/ui/MediaGrid';
+import { useSelector } from 'react-redux';
 
 const MainSearchScreen = () => {
+  const { posts } = useSelector(state => state.post);
   return (
     <View style={styles.container}>
       <StatusBar barStyle="light-content" />
       <SafeAreaView style={styles.safeAreaContainer}>
         <SearchInput />
-        <MediaGrid />
+        <MediaGrid myPosts={posts} />
       </SafeAreaView>
     </View>
   );

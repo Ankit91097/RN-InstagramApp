@@ -5,13 +5,15 @@ import COLORS from '../../constants/colors';
 import ChatHeader from '../../components/ui/ChatHeader';
 import SearchInput from '../../components/common/SearchInput';
 import ChatList from './ChatList';
+import { useSelector } from 'react-redux';
 
 const MainChatScreen = () => {
+  const { name } = useSelector(state => state.auth.user);
   return (
     <View style={styles.container}>
       <StatusBar barStyle="light-content" />
       <SafeAreaView style={styles.safeAreaContainer}>
-        <ChatHeader type="Chat" />
+        <ChatHeader type="Chat" name={name} />
         <SearchInput />
         <ChatList />
       </SafeAreaView>

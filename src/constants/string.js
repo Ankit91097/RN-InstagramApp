@@ -1,3 +1,4 @@
+import Config from 'react-native-config';
 export const PostData = [
   {
     id: 1,
@@ -170,3 +171,9 @@ export const mediaPost = [
   { id: 39, postImage: 'https://picsum.photos/id/124/600/600' },
   { id: 40, postImage: 'https://picsum.photos/id/125/600/600' },
 ];
+
+const CLOUD_NAME = Config.CLOUD_NAME;
+
+export const UPLOAD_PRESET = Config.UPLOAD_PRESET;
+
+export const CLOUDINARY_URL = `https://api.cloudinary.com/v1_1/${CLOUD_NAME}/image/upload`;

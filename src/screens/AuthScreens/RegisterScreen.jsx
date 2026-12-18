@@ -1,25 +1,24 @@
+import { useNavigation } from '@react-navigation/native';
+import React, { useState } from 'react';
 import {
   Alert,
   Image,
   StatusBar,
   StyleSheet,
   Text,
-  TextInput,
   TouchableOpacity,
-  View,
+  View
 } from 'react-native';
-import React, { useState } from 'react';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import COLORS from '../../constants/colors';
-import { scaleHeight, scaleModerate } from '../../utils/responsive';
-import InputField from '../../components/common/InputField';
 import { moderateScale } from 'react-native-size-matters';
-import AuthButton from '../../components/buttons/AuthButton';
-import TYPOGRAPHY from '../../constants/typography';
-import { useNavigation } from '@react-navigation/native';
-import { StackRouteName } from '../../constants/routeName';
 import { useDispatch } from 'react-redux';
+import AuthButton from '../../components/buttons/AuthButton';
+import InputField from '../../components/common/InputField';
+import COLORS from '../../constants/colors';
+import { StackRouteName } from '../../constants/routeName';
+import TYPOGRAPHY from '../../constants/typography';
 import { registerUser } from '../../redux/actions/authActions';
+import { scaleHeight, scaleModerate } from '../../utils/responsive';
 
 const RegisterScreen = () => {
   const dispatch = useDispatch();

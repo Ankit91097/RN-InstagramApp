@@ -11,13 +11,13 @@ import COLORS from '../../constants/colors';
 import AntDesign from '@react-native-vector-icons/ant-design';
 import { MaterialDesignIcons } from '@react-native-vector-icons/material-design-icons';
 import TYPOGRAPHY from '../../constants/typography';
-import { useSelector } from 'react-redux';
 import Ionicons from '@react-native-vector-icons/ionicons';
+import { useNavigation } from '@react-navigation/native';
+import { StackRouteName } from '../../constants/routeName';
 
-const ChatHeader = ({ type }) => {
-  const { name } = useSelector(state => state.auth.user);
-  const { height, width } = Dimensions.get('window');
-  console.log('height', height, width);
+const ChatHeader = ({ type, name }) => {
+  const navigation = useNavigation();
+
   return (
     <View style={styles.container}>
       {type === 'Chat' ? (
@@ -28,10 +28,20 @@ const ChatHeader = ({ type }) => {
             size={scaleModerate(22)}
           />
         </TouchableOpacity>
-      ) : (
-        <TouchableOpacity>
+      ) : type === 'Profile' ? (
+        <TouchableOpacity
+          onPress={() => navigation.navigate(StackRouteName.CREATE_POST)}
+        >
           <Ionicons
             name="add"
+            color={COLORS.secondaryColor}
+            size={scaleModerate(30)}
+          />
+        </TouchableOpacity>
+      ) : (
+        <TouchableOpacity onPress={() => navigation.goBack()}>
+          <Ionicons
+            name="close"
             color={COLORS.secondaryColor}
             size={scaleModerate(30)}
           />
@@ -46,7 +56,7 @@ const ChatHeader = ({ type }) => {
             size={scaleModerate(22)}
           />
         </TouchableOpacity>
-      ) : (
+      ) : type === 'Profile' ? (
         <TouchableOpacity>
           <AntDesign
             name="menu"
@@ -54,6 +64,8 @@ const ChatHeader = ({ type }) => {
             size={scaleModerate(22)}
           />
         </TouchableOpacity>
+      ) : (
+        <View></View>
       )}
     </View>
   );

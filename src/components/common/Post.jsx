@@ -7,17 +7,33 @@ import Ionicons from '@react-native-vector-icons/ionicons';
 import FontAwesome from '@react-native-vector-icons/fontawesome';
 import { scaleHeight, scaleModerate, scaleWidth } from '../../utils/responsive';
 import TYPOGRAPHY from '../../constants/typography';
+import { useDispatch } from 'react-redux';
+import { toggleLike } from '../../redux/actions/postActions';
 
 const Post = ({ item }) => {
+  const dispatch = useDispatch();
+  const handleLike = async () => {
+    try {
+      await dispatch(
+        toggleLike({
+          postId: item.id,
+          isLiked: item.isLiked,
+          userId: item.userId,
+        }),
+      );
+    } catch (error) {
+      console.log('error');
+    }
+  };
   return (
     <View style={styles.postContainer}>
       <View style={styles.headerContainer}>
         <View style={styles.headerProfileImage}>
-          <PostProfileImage profileImage={item.profileImage} />
+          <PostProfileImage profileImage={item.user.profileImage} />
         </View>
         <View style={styles.parentContentContainer}>
           <View style={styles.contentContainer}>
-            <Text style={styles.contentContainerName}>{item.name}</Text>
+            <Text style={styles.contentContainerName}>{item.user.name}</Text>
             <Text style={styles.contentContainerLocation}>{item.location}</Text>
           </View>
           <TouchableOpacity>
@@ -29,20 +45,26 @@ const Post = ({ item }) => {
         <Image
           style={styles.postImage}
           source={{
-            uri: `${item.postImage}`,
+            uri: `${item.imageUrl}`,
           }}
         />
       </View>
       <View style={styles.commentParentContainer}>
         <View style={styles.actionIconContainer}>
           <View style={styles.likeContainer}>
-            <TouchableOpacity>
-              <Ionicons
-                name="heart-outline"
-                color={COLORS.secondaryColor}
-                size={30}
-              />
-            </TouchableOpacity>
+            {item.isLiked ? (
+              <TouchableOpacity onPress={handleLike}>
+                <Ionicons name="heart" color={COLORS.criticalColor} size={30} />
+              </TouchableOpacity>
+            ) : (
+              <TouchableOpacity onPress={handleLike}>
+                <Ionicons
+                  name="heart-outline"
+                  color={COLORS.secondaryColor}
+                  size={30}
+                />
+              </TouchableOpacity>
+            )}
 
             <TouchableOpacity>
               <FontAwesome
@@ -68,10 +90,9 @@ const Post = ({ item }) => {
           </TouchableOpacity>
         </View>
         <View style={styles.captionContainer}>
-          <Text style={styles.likeCountText}>{item.likes} likes</Text>
+          <Text style={styles.likeCountText}>{item.likesCount} likes</Text>
           <Text style={styles.caption}>
-            Nitesh Patel - Lorem ipsum dolor, sit amet consectetur adipisicing
-            elit. Nam error minima ipsum reiciendis maiores officiis.
+            {item.user.name} - {item.caption}
           </Text>
         </View>
       </View>

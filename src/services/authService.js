@@ -53,7 +53,7 @@ export const loginUserService = catchAsyncError(async ({ email, password }) => {
   );
 
   return {
-    id: user?.uid,
+    uid: user?.uid,
     name: user?.displayName,
     email: user?.email,
   };

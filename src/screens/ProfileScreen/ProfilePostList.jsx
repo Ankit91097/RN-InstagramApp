@@ -1,11 +1,11 @@
-import { StyleSheet, Text, View } from 'react-native';
-import React from 'react';
 import MaterialDesignIcons from '@react-native-vector-icons/material-design-icons';
+import React from 'react';
+import { StyleSheet, View } from 'react-native';
+import MediaGrid from '../../components/ui/MediaGrid';
 import COLORS from '../../constants/colors';
 import { scaleHeight, scaleModerate, scaleWidth } from '../../utils/responsive';
-import MediaGrid from '../../components/ui/MediaGrid';
 
-const ProfilePostList = () => {
+const ProfilePostList = ({ myPosts }) => {
   return (
     <View style={styles.container}>
       <View style={styles.iconContainer}>
@@ -16,7 +16,7 @@ const ProfilePostList = () => {
         />
         <View style={styles.iconUnderline}></View>
       </View>
-      <MediaGrid />
+      <MediaGrid myPosts={myPosts} />
     </View>
   );
 };

@@ -4,10 +4,10 @@ import { scaleWidth } from '../../utils/responsive';
 import MyStory from '../../components/ui/MyStory';
 import OtherStory from '../../components/common/OtherStory';
 
-const Story = () => {
+const Story = ({ profilePic }) => {
   return (
     <View style={styles.container}>
-      <MyStory title="Your Story" />
+      <MyStory title="Your Story" profilePic={profilePic} />
       <View style={styles.storyContainer}>
         <OtherStory title="Ankit" />
         <OtherStory title="Nitesh" />

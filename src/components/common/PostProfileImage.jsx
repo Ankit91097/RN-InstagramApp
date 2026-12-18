@@ -6,12 +6,14 @@ const PostProfileImage = ({ profileImage }) => {
   return (
     <View style={styles.myStoryProfile}>
       <View style={styles.myProfileImageContainer}>
-        <Image
-          style={styles.myProfileImage}
-          source={{
-            uri: `${profileImage}`,
-          }}
-        />
+        {profileImage ? (
+          <Image
+            style={styles.myProfileImage}
+            source={{
+              uri: profileImage,
+            }}
+          />
+        ) : null}
       </View>
     </View>
   );
@@ -29,8 +31,6 @@ const styles = StyleSheet.create({
     width: scaleModerate(38),
     borderRadius: scaleModerate(38) / 2,
     overflow: 'hidden',
-    borderWidth: scaleModerate(2),
-    borderColor: 'red',
   },
   myProfileImage: {
     height: '100%',

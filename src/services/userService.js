@@ -6,6 +6,7 @@ import {
   getFirestore,
   serverTimestamp,
   setDoc,
+  updateDoc,
 } from '@react-native-firebase/firestore';
 
 const db = getFirestore();
@@ -38,14 +39,28 @@ export const createUserProfile = catchAsyncError(
   },
 );
 
-export const userProfile = catchAsyncError(async id => {
-  const userRef = doc(collection(db, 'users'));
+// export const userProfile = catchAsyncError(async id => {
+//   const userRef = doc(collection(db, 'users'), id);
 
-  const userSnapshot = getDoc(userRef);
+//   const userSnapshot = await getDoc(userRef);
 
-  if (!userSnapshot.exists()) {
-    return null;
-  }
+//   if (!userSnapshot.exists()) {
+//     return null;
+//   }
 
-  return userSnapshot.data();
+//   return userSnapshot.data();
+// });
+
+export const updateUserProfile = catchAsyncError(async (profileData, uid) => {
+  const userProfile = {
+    name: profileData.name,
+    bio: profileData.bio,
+    profilePic: profileData.profilePic,
+  };
+
+  const result = await updateDoc(
+    doc(collection(db, 'users'), uid),
+    userProfile,
+  );
+  return result;
 });

@@ -3,11 +3,17 @@ import React from 'react';
 import Ionicons from '@react-native-vector-icons/ionicons';
 import COLORS from '../../constants/colors';
 import { scaleModerate, scaleWidth } from '../../utils/responsive';
+import { useNavigation } from '@react-navigation/native';
+import { StackRouteName } from '../../constants/routeName';
 
 const HomeNavbar = () => {
+  const navigation = useNavigation();
   return (
     <View style={styles.container}>
-      <TouchableOpacity activeOpacity={0.8}>
+      <TouchableOpacity
+        activeOpacity={0.8}
+        onPress={() => navigation.navigate(StackRouteName.CREATE_POST)}
+      >
         <Ionicons
           name="add"
           color={COLORS.secondaryColor}

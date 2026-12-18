@@ -1,13 +1,14 @@
-import { FlatList, ScrollView, StyleSheet } from 'react-native';
 import React from 'react';
-import { scaleHeight } from '../../utils/responsive';
+import { FlatList, StyleSheet } from 'react-native';
+import { useSelector } from 'react-redux';
 import Post from '../../components/common/Post';
-import { PostData } from '../../constants/string';
+import { scaleHeight } from '../../utils/responsive';
 
 const Feed = () => {
+  const post = useSelector(state => state.post.posts);
   return (
     <FlatList
-      data={PostData}
+      data={post}
       renderItem={({ item }) => <Post item={item} />}
       keyExtractor={item => item.id}
     />

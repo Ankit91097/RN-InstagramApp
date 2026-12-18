@@ -1,17 +1,16 @@
+import React from 'react';
 import {
   KeyboardAvoidingView,
   Platform,
   StatusBar,
   StyleSheet,
-  Text,
-  View,
+  View
 } from 'react-native';
-import React from 'react';
-import COLORS from '../../constants/colors';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import ConversationHeader from '../../components/ui/ConversationHeader';
 import ChatInput from '../../components/ui/ChatInput';
 import ChatMessage from '../../components/ui/ChatMessage';
+import ConversationHeader from '../../components/ui/ConversationHeader';
+import COLORS from '../../constants/colors';
 import { scaleHeight } from '../../utils/responsive';
 
 const ChatConversationScreen = () => {

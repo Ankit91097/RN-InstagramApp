@@ -5,24 +5,35 @@ import MyStory from '../../components/ui/MyStory';
 import TYPOGRAPHY from '../../constants/typography';
 import COLORS from '../../constants/colors';
 
-const FollowSection = () => {
+const FollowSection = ({ profileData, postCount }) => {
   return (
     <View style={styles.container}>
       <View style={styles.storyContainer}>
-        <MyStory title="B H O P A L 🚩" />
+        <MyStory
+          title={profileData?.bio || ''}
+          profilePic={profileData?.profilePic || ''}
+        />
+
         <View style={styles.followContainer}>
-          <Text style={styles.textName}>Ankit Niranjan</Text>
+          <Text style={styles.textName}>{profileData?.name}</Text>
+
           <View style={styles.followCountContainer}>
-            <View style={styles.postCountContainer}>
-              <Text style={styles.postCount}>3</Text>
-              <Text style={styles.postName}>Post</Text>
-            </View>
             <View>
-              <Text style={styles.postCount}>300</Text>
+              <Text style={styles.postCount}>{postCount}</Text>
+              <Text style={styles.postName}>Posts</Text>
+            </View>
+
+            <View>
+              <Text style={styles.postCount}>
+                {profileData?.followersCount ?? 0}
+              </Text>
               <Text style={styles.postName}>Followers</Text>
             </View>
+
             <View>
-              <Text style={styles.postCount}>100</Text>
+              <Text style={styles.postCount}>
+                {profileData?.followingCount ?? 0}
+              </Text>
               <Text style={styles.postName}>Following</Text>
             </View>
           </View>

@@ -1,5 +1,5 @@
-import { StyleSheet, Text, TextInput, View } from 'react-native';
 import React from 'react';
+import { StyleSheet, TextInput } from 'react-native';
 import COLORS from '../../constants/colors';
 import { scaleHeight, scaleModerate, scaleWidth } from '../../utils/responsive';
 

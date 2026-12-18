@@ -1,12 +1,16 @@
-import { StyleSheet, Text, View } from 'react-native';
-import React from 'react';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import LayoutScreen from '../screens/LayoutScreen';
-import RegisterScreen from '../screens/AuthScreens/RegisterScreen';
-import LoginScreen from '../screens/AuthScreens/LoginScreen';
-import ChatConversationScreen from '../screens/ChatScreens/ChatConversationScreen';
-import { StackRouteName } from '../constants/routeName';
+import React from 'react';
+import { StyleSheet } from 'react-native';
 import { useSelector } from 'react-redux';
+import { StackRouteName } from '../constants/routeName';
+import LoginScreen from '../screens/AuthScreens/LoginScreen';
+import RegisterScreen from '../screens/AuthScreens/RegisterScreen';
+import ChatConversationScreen from '../screens/ChatScreens/ChatConversationScreen';
+import LayoutScreen from '../screens/LayoutScreen';
+import CreatePost from '../screens/PostScreen/CreatePost';
+import EditProfile from '../screens/ProfileScreen/EditProfile';
+import UploadStory from '../screens/StoryScreen/UploadStory';
+import ShowStory from '../screens/StoryScreen/ShowStory';
 
 const Stack = createNativeStackNavigator();
 
@@ -26,6 +30,26 @@ const StackNavigation = () => {
             options={{ headerShown: false }}
             name={StackRouteName.CHAT_CONVERSATION_SCREEN}
             component={ChatConversationScreen}
+          />
+          <Stack.Screen
+            options={{ headerShown: false }}
+            name={StackRouteName.CREATE_POST}
+            component={CreatePost}
+          />
+          <Stack.Screen
+            options={{ headerShown: false }}
+            name={StackRouteName.EDIT_PROFILE}
+            component={EditProfile}
+          />
+          <Stack.Screen
+            options={{ headerShown: false }}
+            name={StackRouteName.UPLOAD_STORY}
+            component={UploadStory}
+          />
+          <Stack.Screen
+            options={{ headerShown: false }}
+            name={StackRouteName.SHOW_STORY}
+            component={ShowStory}
           />
         </>
       ) : (

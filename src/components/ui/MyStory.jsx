@@ -1,23 +1,65 @@
 import { Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { moderateScale } from 'react-native-size-matters';
 import COLORS from '../../constants/colors';
 import { scaleModerate } from '../../utils/responsive';
 import Ionicons from '@react-native-vector-icons/ionicons';
 import TYPOGRAPHY from '../../constants/typography';
+import { useNavigation } from '@react-navigation/native';
+import { StackRouteName } from '../../constants/routeName';
+import { useSelector } from 'react-redux';
+import { getMyStoryService } from '../../services/storyService';
 
-const MyStory = ({ title }) => {
+const MyStory = ({ title, profilePic }) => {
+  const { uid } = useSelector(state => state.auth.user);
+  const [myStoryData, setMyStoryData] = useState([]);
+  const navigation = useNavigation();
+  useEffect(() => {
+    const getStory = async () => {
+      try {
+        const response = await getMyStoryService(uid);
+        setMyStoryData(response);
+      } catch (error) {
+        console.log('error', error);
+      }
+    };
+    getStory();
+  }, [uid]);
+
   return (
-    <View style={styles.myStoryProfile}>
-      <View style={styles.myProfileImageContainer}>
-        <Image
-          style={styles.myProfileImage}
-          source={{
-            uri: 'https://imgs.search.brave.com/UXQ6qts0HxL2uMP2zchKfaT7kMsw85dZKK1-5JiWRF8/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly93d3cu/c2h1dHRlcnN0b2Nr/LmNvbS9pbWFnZS12/ZWN0b3IvZGVmYXVs/dC1hdmF0YXItcHJv/ZmlsZS1pY29uLXNv/Y2lhbC02MDBudy0y/NDA5MTg3MDI5Lmpw/Zw',
-          }}
-        />
+    <TouchableOpacity
+      style={styles.myStoryProfile}
+      onPress={() =>
+        myStoryData.length > 0
+          ? navigation.navigate(StackRouteName.SHOW_STORY, {
+              stories: myStoryData,
+            })
+          : navigation.navigate(StackRouteName.UPLOAD_STORY)
+      }
+    >
+      <View
+        style={[
+          styles.myProfileImageContainer,
+          {
+            borderColor: myStoryData.length > 0 ? 'red' : 'transparent',
+            borderWidth:
+              myStoryData.length > 0 ? scaleModerate(4) : scaleModerate(0),
+          },
+        ]}
+      >
+        {profilePic ? (
+          <Image
+            style={styles.myProfileImage}
+            source={{
+              uri: profilePic,
+            }}
+          />
+        ) : null}
       </View>
-      <TouchableOpacity style={styles.addStoryButton}>
+      <TouchableOpacity
+        style={styles.addStoryButton}
+        onPress={() => navigation.navigate(StackRouteName.UPLOAD_STORY)}
+      >
         <Ionicons
           name="add"
           size={moderateScale(15)}
@@ -25,7 +67,7 @@ const MyStory = ({ title }) => {
         />
       </TouchableOpacity>
       <Text style={styles.storyText}>{title}</Text>
-    </View>
+    </TouchableOpacity>
   );
 };
 
@@ -46,8 +88,6 @@ const styles = StyleSheet.create({
     width: '90%',
     borderRadius: '50%',
     overflow: 'hidden',
-    borderWidth: scaleModerate(4),
-    borderColor: 'red',
   },
   myProfileImage: {
     height: '100%',

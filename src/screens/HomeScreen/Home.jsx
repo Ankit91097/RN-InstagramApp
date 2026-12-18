@@ -1,18 +1,26 @@
-import { StatusBar, StyleSheet, Text, View } from 'react-native';
-import React from 'react';
+import React, { useEffect } from 'react';
+import { StatusBar, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import COLORS from '../../constants/colors';
+import { useDispatch, useSelector } from 'react-redux';
 import HomeNavbar from '../../components/ui/HomeNavbar';
-import Story from './Story';
+import COLORS from '../../constants/colors';
+import { getAllPost } from '../../redux/actions/postActions';
 import Feed from './Feed';
+import Story from './Story';
 
 const HomeScreen = () => {
+  const { profilePic, uid } = useSelector(state => state.auth.user);
+  const dispatch = useDispatch();
+  useEffect(() => {
+    dispatch(getAllPost(uid));
+  }, [dispatch, uid]);
+
   return (
     <View style={styles.container}>
       <StatusBar barStyle="light-content" />
       <SafeAreaView style={styles.safeAreaContainer}>
         <HomeNavbar />
-        <Story />
+        <Story profilePic={profilePic} />
         <Feed />
       </SafeAreaView>
     </View>

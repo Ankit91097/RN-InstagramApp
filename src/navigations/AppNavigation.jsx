@@ -13,7 +13,7 @@ const AppNavigation = () => {
       if (user) {
         dispatch(
           setAuthUser({
-            id: user.uid,
+            uid: user.uid,
             email: user.email,
             name: user.displayName,
           }),

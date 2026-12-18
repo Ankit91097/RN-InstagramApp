@@ -1,26 +1,23 @@
+import React from 'react';
 import {
   FlatList,
   StyleSheet,
-  Text,
-  useWindowDimensions,
-  View,
+  useWindowDimensions
 } from 'react-native';
-import React from 'react';
-import { mediaPost } from '../../constants/string';
-import MediaPost from '../common/MediaPost';
 import { scaleModerate } from '../../utils/responsive';
+import MediaPost from '../common/MediaPost';
 
-const MediaGrid = () => {
+const MediaGrid = ({ myPosts }) => {
   const { height, width } = useWindowDimensions();
   const numsColumn = width > 500 ? 4 : 3;
   const spacing = scaleModerate(2);
   const imageSize = (width - spacing * (numsColumn - 1)) / numsColumn;
   return (
     <FlatList
-      data={mediaPost}
+      data={myPosts}
       renderItem={({ item }) => (
         <MediaPost
-          imagePost={item.postImage}
+          imagePost={item.imageUrl}
           imageSize={imageSize}
           spacing={spacing}
         />
@@ -35,8 +32,4 @@ const MediaGrid = () => {
 export default MediaGrid;
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: 'red',
-  },
 });

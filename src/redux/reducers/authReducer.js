@@ -1,5 +1,5 @@
 import { createSlice } from '@reduxjs/toolkit';
-import { registerUser } from '../actions/authActions';
+import { loginUser, registerUser, userProfile } from '../actions/authActions';
 
 const initialState = {
   user: null,
@@ -37,6 +37,38 @@ const authSlice = createSlice({
         state.isAuthenticated = true;
       })
       .addCase(registerUser.rejected, (state, actions) => {
+        state.isLoading = false;
+        state.error = actions.payload;
+      });
+
+    builder
+      .addCase(loginUser.pending, state => {
+        state.isLoading = true;
+        state.error = null;
+      })
+      .addCase(loginUser.fulfilled, (state, actions) => {
+        state.isLoading = false;
+        state.user = actions.payload;
+        state.isAuthenticated = true;
+      })
+      .addCase(loginUser.rejected, (state, actions) => {
+        state.isLoading = false;
+        state.error = actions.payload;
+      });
+
+    builder
+      .addCase(userProfile.pending, state => {
+        state.isLoading = true;
+        state.error = null;
+      })
+      .addCase(userProfile.fulfilled, (state, actions) => {
+        state.isLoading = false;
+        if (actions.payload) {
+          state.user = actions.payload;
+        }
+        state.error = null;
+      })
+      .addCase(userProfile.rejected, (state, actions) => {
         state.isLoading = false;
         state.error = actions.payload;
       });
